@@ -1,54 +1,44 @@
 
-import torch
 import numpy as np
-
-from multilingual_clip import pt_multilingual_clip
-from transformers import AutoTokenizer
-
+from sentence_transformers import SentenceTransformer
 
 MODEL_NAME = "alphaedge-ai/clip-ViT-B-32-multilingual-v1-fa-16384"
 
+print("Loading Persian text model...")
 
-class TextSearch:
+model = SentenceTransformer(MODEL_NAME)
 
-    def __init__(self):
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+print("Model loaded successfully!")
 
-        print("Loading M-CLIP text encoder...")
+# Two Persian test sentences
+sentences = [
+    "یک ماشین قرمز در خیابان",
+    "یک گربه سفید روی مبل"
+]
 
-        self.model = pt_multilingual_clip.MultilingualCLIP.from_pretrained(
-            MODEL_NAME
-        ).to(self.device)
+print("\nConverting Persian texts to embeddings...")
 
-        self.tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+embeddings = model.encode(
+    sentences,
+    convert_to_numpy=True,
+    normalize_embeddings=True
+)
 
-        self.model.eval()
+print("\nResults:")
+print("Number of sentences:", len(sentences))
+print("Embedding shape:", embeddings.shape)
+print("Embedding dimension:", embeddings.shape[1])
 
-        print("Text encoder loaded successfully!")
+# Check that embeddings are valid
+print("\nChecking embeddings...")
 
-    def encode_text(self, text):
+print("All values are finite:", np.isfinite(embeddings).all())
+print("First embedding norm:", np.linalg.norm(embeddings[0]))
+print("Second embedding norm:", np.linalg.norm(embeddings[1]))
 
-        if not text or not text.strip():
-            raise ValueError("Search text cannot be empty.")
+# Calculate cosine similarity between the two texts
+similarity = np.dot(embeddings[0], embeddings[1])
 
-        with torch.no_grad():
-            embedding = self.model.forward(
-                [text],
-                self.tokenizer
-            )
+print("\nSimilarity between the two sentences:", similarity)
 
-        embedding = embedding.detach().cpu().numpy().astype(np.float32)
-
-        return embedding
-
-
-if __name__ == "__main__":
-
-    searcher = TextSearch()
-    query = "یک سگ در حال بازی با توپ"
-
-    embedding = searcher.encode_text(query)
-
-    print("\nInput:", query)
-    print("Embedding shape:", embedding.shape)
-    print("Embedding:", embedding)
+print("\nTest completed!")
