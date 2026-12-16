@@ -1,5 +1,0 @@
-sentence-transformers
-faiss-cpu
-gradio
-pillow
-numpy
