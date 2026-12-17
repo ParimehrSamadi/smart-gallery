@@ -19,7 +19,7 @@ model = SentenceTransformer("clip-ViT-B-32")
 image_paths = []
 
 for filename in os.listdir(IMAGE_FOLDER):
-    if filename.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+    if filename.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".jfif")):
         image_paths.append(os.path.join(IMAGE_FOLDER, filename))
 
 print("Number of images:", len(image_paths))
