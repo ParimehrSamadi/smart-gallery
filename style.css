@@ -1,0 +1,122 @@
+
+body {
+    background: #0b1020 !important;
+}
+
+.gradio-container {
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(112, 65, 210, 0.16),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(35, 110, 210, 0.12),
+            transparent 35%
+        ),
+        #0b1020 !important;
+
+    color: #f1f3ff !important;
+    direction: rtl !important;
+    max-width: 1400px !important;
+}
+
+
+
+#app-root {
+    direction: rtl;
+    text-align: right;
+    padding: 24px;
+}
+
+
+
+.hero-header {
+    text-align: center;
+    padding: 35px 20px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(244, 244, 244, 0.911);
+    border-radius: 22px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(91, 55, 170, 0.25),
+        rgba(30, 75, 140, 0.18)
+    );
+}
+
+.hero-header h1 {
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    margin-bottom: 10px !important;
+}
+
+.hero-header p {
+    color:  #ffffff  !important;
+    font-size: 15px !important;
+}
+
+
+
+#app-root .tabs {
+    border: 1px solid rgba(150, 160, 210, 0.15);
+    border-radius: 18px;
+    padding: 12px;
+    background: rgba(21, 28, 50, 0.78);
+}
+
+#app-root button[role="tab"] {
+    border-radius: 12px !important;
+    transition: 0.2s ease;
+    color: #c4cbe2 !important;
+}
+
+#app-root button[role="tab"][aria-selected="true"] {
+    background: linear-gradient(
+        135deg,
+        #7046d5,
+        #426bd5
+    ) !important;
+
+    color: white !important;
+}
+
+
+
+#app-root input,
+#app-root textarea {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+#app-root button {
+    transition: 0.2s ease !important;
+}
+
+#app-root button:hover {
+    transform: translateY(-2px);
+}
+
+
+
+#app-root .block {
+    border-color: rgba(150, 160, 210, 0.14) !important;
+    border-radius: 16px !important;
+}
+
+
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #10162a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #51418a;
+    border-radius: 10px;
+}
