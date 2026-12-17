@@ -1,4 +1,3 @@
 venv/
 models/
-embeddings/
 __pycache__/
